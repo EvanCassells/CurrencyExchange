@@ -1,6 +1,9 @@
 ﻿@page "/"
+@using System.IO.Pipelines
+@using CurrencyExchange.client.Models
 @using CurrencyExchange.client.Services
 @inject ExchangeService Exchange
+
 
 <PageTitle>Currency Exchange</PageTitle>
 <div>
@@ -11,7 +14,29 @@
     </div>
 </div>
 
+
+
 @code {
+    ExchangeRequest request = new();
+    Dictionary<string,string>? currencies;
+    ExchangeResult? result;
+    string error = "";
+
+
+    protected override async Task OnInitializedAsync()
+    {
+        currencies = await Exchange.GetCurrencies();
+    }
+    private async Task Convert()
+    {
+        result=null;
+
+        result = await Exchange.GetExchangeRate(request.From, request.To);
+        if (result == null)
+        {
+            error = "No result";
+        }
+    }
 
 }
 
