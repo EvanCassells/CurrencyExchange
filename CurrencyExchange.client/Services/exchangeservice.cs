@@ -9,8 +9,31 @@ public class ExchangeService
 
     public async Task<ExchangeResult?> GetExchangeRate(string from, string to)
     {
-        return await _http.GetFromJsonAsync<ExchangeResult?>(
-            $"latest?from={from}&to={to}"
-        );
+        try
+        {
+            return await _http.GetFromJsonAsync<ExchangeResult?>(
+                $"latest?from={from}&to={to}"
+            );
+        }
+        catch (HttpRequestException e)
+        {
+            Console.WriteLine(e);
+            return null;
+        }
+    }
+
+    public async Task<Dictionary<string, string>?> GetCurrencies()
+    {
+        try
+        {
+            return await _http.GetFromJsonAsync<Dictionary<string, string>>(
+                "currencies"
+            );
+        }
+        catch (HttpRequestException e)
+        {
+            Console.WriteLine(e);
+            return null;
+        }
     }
 }

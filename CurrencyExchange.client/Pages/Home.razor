@@ -1,7 +1,20 @@
 ﻿@page "/"
+@using CurrencyExchange.client.Services
+@inject ExchangeService Exchange
 
-<PageTitle>Home</PageTitle>
+<PageTitle>Currency Exchange</PageTitle>
+<div>
+    <h1>Exchange Currency here</h1>
+    <div>
+        <label>From</label>
+        <label>To</label>
+    </div>
+</div>
 
-<h1>Hello, world!</h1>
+@code {
 
-Welcome to your new app.
+}
+
+
+
+
