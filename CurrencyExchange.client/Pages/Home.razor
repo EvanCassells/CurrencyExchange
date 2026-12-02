@@ -8,30 +8,49 @@
 <PageTitle>Currency Exchange</PageTitle>
 <div>
     <h1>Exchange Currency here</h1>
-    <div>
-        <label>From</label>
-        <label>To</label>
-    </div>
+    <EditForm Model="request" OnValidSubmit="Convert">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+        <InputNumber @bind-Value="request.Amount" />
+        <InputSelect @bind-Value="request.From">
+            @foreach (KeyValuePair<string, string> c in currencies)
+            {
+                <option value="@c.Key"></option>
+            }
+        </InputSelect>
+        <InputSelect @bind-Value="request.To">
+            @foreach (KeyValuePair<string, string> c in currencies)
+            {
+                <option value="@c.Key"></option>
+            }
+        </InputSelect>
+        <button type="submit">Convert</button>
+    </EditForm>
 </div>
 
 
 
 @code {
     ExchangeRequest request = new();
-    Dictionary<string,string>? currencies;
+    Dictionary<string, string>? currencies;
     ExchangeResult? result;
     string error = "";
+
 
 
     protected override async Task OnInitializedAsync()
     {
         currencies = await Exchange.GetCurrencies();
+        if (currencies == null)
+        {
+            error = "No currencies";
+        }
     }
     private async Task Convert()
     {
-        result=null;
+        result = null;
 
-        result = await Exchange.GetExchangeRate(request.From, request.To);
+        result = await Exchange.GetExchangeRate(request.Amount, request.From, request.To);
         if (result == null)
         {
             error = "No result";
