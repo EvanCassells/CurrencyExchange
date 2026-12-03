@@ -1,5 +1,4 @@
 ﻿@page "/"
-@using System.IO.Pipelines
 @using CurrencyExchange.client.Models
 @using CurrencyExchange.client.Services
 @inject ExchangeService Exchange
@@ -8,24 +7,44 @@
 <PageTitle>Currency Exchange</PageTitle>
 <div>
     <h1>Exchange Currency here</h1>
-    <EditForm Model="request" OnValidSubmit="Convert">
-        <DataAnnotationsValidator />
-        <ValidationSummary />
-        <InputNumber @bind-Value="request.Amount" />
-        <InputSelect @bind-Value="request.From">
-            @foreach (KeyValuePair<string, string> c in currencies)
+    @if (currencies == null)
+    {
+        <p>
+            @(string.IsNullOrEmpty(error) ? "loading..." : error)
+        </p>
+    }
+    else
+    {
+        <EditForm Model="request" OnValidSubmit="Convert">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <InputNumber @bind-Value="request.Amount" />
+            <InputSelect @bind-Value="request.From">
+                @foreach (KeyValuePair<string, string> c in currencies)
+                {
+                    <option value="@c.Key">@c.Key - @c.Value</option>
+                }
+            </InputSelect>
+            <InputSelect @bind-Value="request.To">
+                @foreach (KeyValuePair<string, string> c in currencies)
+                {
+                    <option value="@c.Key">@c.Key - @c.Value</option>
+                }
+            </InputSelect>
+            <button type="submit">Convert</button>
+            @if (result != null)
             {
-                <option value="@c.Key"></option>
+                foreach (var rate in result.Rates)
+                {
+                    <p>@result.Amount @result.Base = @rate.Value @rate.Key</p>
+                }
             }
-        </InputSelect>
-        <InputSelect @bind-Value="request.To">
-            @foreach (KeyValuePair<string, string> c in currencies)
+            @if (!string.IsNullOrEmpty(error))
             {
-                <option value="@c.Key"></option>
+                <p>@error</p>
             }
-        </InputSelect>
-        <button type="submit">Convert</button>
-    </EditForm>
+        </EditForm>
+    }
 </div>
 
 
@@ -35,8 +54,6 @@
     Dictionary<string, string>? currencies;
     ExchangeResult? result;
     string error = "";
-
-
 
     protected override async Task OnInitializedAsync()
     {
@@ -48,6 +65,7 @@
     }
     private async Task Convert()
     {
+        error = null;
         result = null;
 
         result = await Exchange.GetExchangeRate(request.Amount, request.From, request.To);
