@@ -3,48 +3,49 @@
 @using CurrencyExchange.client.Services
 @inject ExchangeService Exchange
 
-
-<PageTitle>Currency Exchange</PageTitle>
 <div>
-    <h1>Exchange Currency here</h1>
-    @if (currencies == null)
-    {
-        <p>
-            @(string.IsNullOrEmpty(error) ? "loading..." : error)
-        </p>
-    }
-    else
-    {
-        <EditForm Model="request" OnValidSubmit="Convert">
-            <DataAnnotationsValidator />
-            <ValidationSummary />
-            <InputNumber @bind-Value="request.Amount" />
-            <InputSelect @bind-Value="request.From">
-                @foreach (KeyValuePair<string, string> c in currencies)
+    <PageTitle>Currency Exchange</PageTitle>
+    <div class="container">
+        <h1>Exchange Currency here</h1>
+        @if (currencies == null)
+        {
+            <p>
+                @(string.IsNullOrEmpty(error) ? "loading..." : error)
+            </p>
+        }
+        else
+        {
+            <EditForm Model="request" OnValidSubmit="Convert">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+                <InputNumber @bind-Value="request.Amount" />
+                <InputSelect @bind-Value="request.From">
+                    @foreach (KeyValuePair<string, string> c in currencies)
+                    {
+                        <option value="@c.Key">@c.Key - @c.Value</option>
+                    }
+                </InputSelect>
+                <InputSelect @bind-Value="request.To">
+                    @foreach (KeyValuePair<string, string> c in currencies)
+                    {
+                        <option value="@c.Key">@c.Key - @c.Value</option>
+                    }
+                </InputSelect>
+                <button type="submit">Convert</button>
+                @if (result != null)
                 {
-                    <option value="@c.Key">@c.Key - @c.Value</option>
+                    foreach (var rate in result.Rates)
+                    {
+                        <p class="result">@result.Amount @result.Base = @rate.Value @rate.Key</p>
+                    }
                 }
-            </InputSelect>
-            <InputSelect @bind-Value="request.To">
-                @foreach (KeyValuePair<string, string> c in currencies)
+                @if (!string.IsNullOrEmpty(error))
                 {
-                    <option value="@c.Key">@c.Key - @c.Value</option>
+                    <p>@error</p>
                 }
-            </InputSelect>
-            <button type="submit">Convert</button>
-            @if (result != null)
-            {
-                foreach (var rate in result.Rates)
-                {
-                    <p>@result.Amount @result.Base = @rate.Value @rate.Key</p>
-                }
-            }
-            @if (!string.IsNullOrEmpty(error))
-            {
-                <p>@error</p>
-            }
-        </EditForm>
-    }
+            </EditForm>
+        }
+    </div>
 </div>
 
 
