@@ -18,25 +18,37 @@
             <EditForm Model="request" OnValidSubmit="Convert">
                 <DataAnnotationsValidator />
                 <ValidationSummary />
-                <InputNumber @bind-Value="request.Amount" />
-                <InputSelect @bind-Value="request.From">
-                    @foreach (KeyValuePair<string, string> c in currencies)
-                    {
-                        <option value="@c.Key">@c.Key - @c.Value</option>
-                    }
-                </InputSelect>
-                <InputSelect @bind-Value="request.To">
-                    @foreach (KeyValuePair<string, string> c in currencies)
-                    {
-                        <option value="@c.Key">@c.Key - @c.Value</option>
-                    }
-                </InputSelect>
-                <button type="submit">Convert</button>
+                <div class="mb-3">
+                    <label class="form-label">Amount</label>
+                    <InputNumber @bind-Value="request.Amount" />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">From</label>
+                    <InputSelect @bind-Value="request.From">
+                        @foreach (KeyValuePair<string, string> c in currencies)
+                        {
+                            <option value="@c.Key">@c.Key - @c.Value</option>
+                        }
+                    </InputSelect>
+                </div>
+                <div class="mb-3 text-center">
+                    <button type="button" class="btn btn-outline-secondary" @onclick="Swap">Swap</button>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">To</label>
+                    <InputSelect @bind-Value="request.To">
+                        @foreach (KeyValuePair<string, string> c in currencies)
+                        {
+                            <option value="@c.Key">@c.Key - @c.Value</option>
+                        }
+                    </InputSelect>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100">Convert</button>
                 @if (result != null)
                 {
                     foreach (var rate in result.Rates)
                     {
-                        <p class="result">@result.Amount @result.Base = @rate.Value @rate.Key</p>
+                        <p class="alert alert-success mt-3 text-center">@result.Amount @result.Base = @rate.Value @rate.Key</p>
                     }
                 }
                 @if (!string.IsNullOrEmpty(error))
@@ -74,6 +86,12 @@
         {
             error = "No result";
         }
+    }
+    private void Swap()
+    {
+        string temp = request.From;
+        request.From = request.To;
+        request.To = temp;
     }
 
 }

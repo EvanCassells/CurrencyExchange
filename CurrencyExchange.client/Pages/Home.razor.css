@@ -23,30 +23,3 @@ form {
     gap: 18px;
 }
 
-input, select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ced4da;
-    border-radius: 6px;
-    font-size: 16px;
-    box-sizing: border-box;
-    background-color: #fff;
-    color: #333;
-}
-
-button {
-    padding: 13px;
-    background-color: #007bfffc;
-    color: #007bff9a;
-    border: none;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.result {
-    color: #495057;
-    font-size: 16px;
-    line-height: 1.5;
-}
