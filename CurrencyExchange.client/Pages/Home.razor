@@ -107,6 +107,16 @@
             {
                 error = "No result";
             }
+            else
+            {
+                history.Insert(0, new HistoryItem
+                {
+                    Amount = request.Amount,
+                    From = request.From,
+                    To = request.To,
+                    Result = result.Rates[request.To]
+                });
+            }
         }
         finally
         {
@@ -121,6 +131,11 @@
         request.To = temp;
     }
 
+    List<HistoryItem> history = new();
+    private void ClearHistory()
+    {
+        history.Clear();
+    }
 }
 
 
