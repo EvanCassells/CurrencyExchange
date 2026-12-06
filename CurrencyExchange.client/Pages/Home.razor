@@ -44,6 +44,13 @@
                     </InputSelect>
                 </div>
                 <button type="submit" class="btn btn-primary btn-lg w-100">Convert</button>
+                @if (isLoading)
+                {
+                    <div class="text-center mt-3">
+                        <div class="spinner-border text-primary" role="status"></div>
+                        <p>Converting...</p>
+                    </div>
+                }
                 @if (result != null)
                 {
                     foreach (var rate in result.Rates)
@@ -53,7 +60,7 @@
                 }
                 @if (!string.IsNullOrEmpty(error))
                 {
-                    <p>@error</p>
+                    <div class="alert alert-danger">@error</div>
                 }
             </EditForm>
         }
@@ -67,6 +74,7 @@
     Dictionary<string, string>? currencies;
     ExchangeResult? result;
     string error = "";
+    bool isLoading = false;
 
     protected override async Task OnInitializedAsync()
     {
@@ -78,14 +86,33 @@
     }
     private async Task Convert()
     {
-        error = null;
+        error = "";
         result = null;
-
-        result = await Exchange.GetExchangeRate(request.Amount, request.From, request.To);
-        if (result == null)
+        if (request.Amount <= 0)
         {
-            error = "No result";
+            error = "Please enter amount greater than 0!";
+            return;
         }
+        if (request.From == request.To)
+        {
+            error = "Please pick two different currencies!";
+            return;
+        }
+
+        isLoading = true;
+        try
+        {
+            result = await Exchange.GetExchangeRate(request.Amount, request.From, request.To);
+            if (result == null)
+            {
+                error = "No result";
+            }
+        }
+        finally
+        {
+            isLoading = false;
+        }
+
     }
     private void Swap()
     {
