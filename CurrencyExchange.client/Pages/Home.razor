@@ -63,6 +63,32 @@
                     <div class="alert alert-danger">@error</div>
                 }
             </EditForm>
+            @if (history.Count > 0)
+            {
+                <h3 class="mt-4">History</h3>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Amount</th>
+                            <th>From</th>
+                            <th>To</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var h in history)
+                        {
+                            <tr>
+                                <td>@h.Amount</td>
+                                <td>@h.From</td>
+                                <td>@h.To</td>
+                                <td>@h.Result</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                <button type="button" class="btn btn-outline-danger" @onclick="ClearHistory">Clear history</button>
+            }
         }
     </div>
 </div>
