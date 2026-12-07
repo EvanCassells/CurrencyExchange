@@ -20,11 +20,11 @@
                 <ValidationSummary />
                 <div class="mb-3">
                     <label class="form-label">Amount</label>
-                    <InputNumber @bind-Value="request.Amount" />
+                    <InputNumber class="form-control" @bind-Value="request.Amount" />
                 </div>
                 <div class="mb-3">
                     <label class="form-label">From</label>
-                    <InputSelect @bind-Value="request.From">
+                    <InputSelect class="form-select" @bind-Value="request.From">
                         @foreach (KeyValuePair<string, string> c in currencies)
                         {
                             <option value="@c.Key">@c.Key - @c.Value</option>
@@ -36,7 +36,7 @@
                 </div>
                 <div class="mb-3">
                     <label class="form-label">To</label>
-                    <InputSelect @bind-Value="request.To">
+                    <InputSelect class="form-select" @bind-Value="request.To">
                         @foreach (KeyValuePair<string, string> c in currencies)
                         {
                             <option value="@c.Key">@c.Key - @c.Value</option>
